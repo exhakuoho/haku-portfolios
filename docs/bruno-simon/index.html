@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>HAKU 白空 // 3D 賽博駕駛作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Orbitron:wght@600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index--fhHo_en.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CnDTi7hJ.css">
+  </head>
+  <body>
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Intro / Launch Overlay -->
+    <div id="intro-overlay" class="intro-overlay">
+      <div class="intro-grid-bg"></div>
+      <div class="intro-card">
+        <div class="intro-badge">CYBERNETIC INTERACTIVE PORTFOLIO // v1.0</div>
+        <h1 class="intro-title">
+          <span class="neon-cyan">HAKU</span>
+          <span class="intro-sep">//</span>
+          <span class="neon-magenta">白空宇宙</span>
+        </h1>
+        <p class="intro-subtitle">
+          曾唯誠（白空）— 跨領域工程師 × 系統型創業者 × 事業生態系建構者<br />
+          <span>「從做得出來，到讓別人接得住」</span>
+        </p>
+
+        <div class="intro-districts">
+          <div class="dist-chip cyan">01 事業生態系（5 大事業體）</div>
+          <div class="dist-chip violet">02 作品展示大道</div>
+          <div class="dist-chip pink">03 社群媒體與聯絡傳送門</div>
+          <div class="dist-chip amber">04 賽博特技遊樂場</div>
+        </div>
+
+        <button id="start-btn" class="start-btn">
+          <span class="start-btn-glow"></span>
+          <span class="start-btn-text">啟動引擎 · ENTER WORLD</span>
+        </button>
+
+        <div class="intro-keys">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向鍵 駕駛</span>
+          <span><kbd>SHIFT</kbd> 氮氣加速</span>
+          <span><kbd>SPACE</kbd> 煞車飄移</span>
+          <span><kbd>H</kbd> 賽博喇叭</span>
+          <span><kbd>R</kbd> 重置車輛</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main HUD -->
+    <div id="hud" class="hud hidden">
+      <!-- Top Bar -->
+      <header class="hud-top">
+        <div class="brand-panel">
+          <div class="brand-logo">
+            <span class="dot-pulse"></span>
+            <span class="brand-name">HAKU</span>
+            <span class="brand-sub">白空 3D PORTFOLIO</span>
+          </div>
+          <div class="district-indicator">
+            <span class="label">CURRENT ZONE</span>
+            <span id="current-zone-name" class="value">中央廣場 // HAKU HUB</span>
+          </div>
+        </div>
+
+        <!-- Quick Teleport Nav -->
+        <nav class="teleport-nav" aria-label="快速傳送選單">
+          <button class="tp-btn active" data-zone="hub">開場廣場</button>
+          <button class="tp-btn" data-zone="ecosystem">事業生態系</button>
+          <button class="tp-btn" data-zone="projects">作品大道</button>
+          <button class="tp-btn" data-zone="social">社群與聯絡</button>
+          <button class="tp-btn" data-zone="playground">賽博遊樂場</button>
+        </nav>
+
+        <!-- Action Controls -->
+        <div class="action-controls">
+          <button id="btn-camera" class="icon-btn" title="切換視角 (C)">
+            <span class="btn-tag">C</span> 視角：<span id="cam-mode-label">等距追隨</span>
+          </button>
+          <button id="btn-sound" class="icon-btn active" title="音效開關 (M)">
+            <span class="btn-tag">M</span> <span id="sound-label">音效 ON</span>
+          </button>
+          <button id="btn-reset-car" class="icon-btn" title="重置車輛 (R)">
+            <span class="btn-tag">R</span> 歸位
+          </button>
+          <button id="btn-reset-world" class="icon-btn" title="重建可撞擊物件">
+            重建積木
+          </button>
+          <button id="btn-help" class="icon-btn" title="操作說明">?</button>
+        </div>
+      </header>
+
+      <!-- Live Achievement / Event Toast -->
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- Interactive Zone Detail Card (Slides in when driving into a sensor pad) -->
+      <aside id="zone-card" class="zone-card hidden" aria-live="polite">
+        <div class="zone-card-header">
+          <span id="zc-category" class="zc-category">事業體</span>
+          <button id="zc-close" class="zc-close" title="關閉 (ESC)">✕</button>
+        </div>
+        <h2 id="zc-title" class="zc-title">標題</h2>
+        <p id="zc-subtitle" class="zc-subtitle">副標題</p>
+        <p id="zc-desc" class="zc-desc"></p>
+        <div id="zc-tags" class="zc-tags"></div>
+        <div id="zc-highlights" class="zc-highlights"></div>
+        <div id="zc-links" class="zc-links"></div>
+        <div class="zc-hint">按 <kbd>ENTER</kbd> 開啟主連結 · 開離光圈自動收合</div>
+      </aside>
+
+      <!-- Bottom Telemetry & Minimap -->
+      <footer class="hud-bottom">
+        <!-- Speedometer & Nitro -->
+        <div class="telemetry-panel">
+          <div class="speed-block">
+            <span id="speed-value" class="speed-value">0</span>
+            <span class="speed-unit">KM/H</span>
+          </div>
+          <div class="nitro-block">
+            <div class="nitro-label">
+              <span>NITRO BOOST</span>
+              <span id="nitro-pct">100%</span>
+            </div>
+            <div class="nitro-bar-track">
+              <div id="nitro-bar-fill" class="nitro-bar-fill"></div>
+            </div>
+          </div>
+          <div class="score-block">
+            <div class="stat-item">
+              <span class="stat-k">特技分</span>
+              <span id="stat-score" class="stat-v">0</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-k">探索</span>
+              <span id="stat-visited" class="stat-v">0/16</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Keyboard Hint Pill -->
+        <div class="controls-pill">
+          <span><kbd>WASD</kbd> 駕駛</span>
+          <span><kbd>SHIFT</kbd> 加速</span>
+          <span><kbd>SPACE</kbd> 飄移</span>
+          <span><kbd>H</kbd> 喇叭</span>
+          <span><kbd>C</kbd> 視角</span>
+        </div>
+
+        <!-- Live 2D Radar Minimap -->
+        <div class="minimap-panel">
+          <div class="minimap-header">
+            <span>NEON RADAR</span>
+            <span id="coords-label">0, 0</span>
+          </div>
+          <canvas id="minimap-canvas" width="176" height="176"></canvas>
+        </div>
+      </footer>
+
+      <!-- Touch Controls (Mobile / Tablet) -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-left">
+          <button class="touch-btn" data-control="left">◀</button>
+          <button class="touch-btn" data-control="right">▶</button>
+        </div>
+        <div class="touch-right">
+          <button class="touch-btn boost-btn" data-control="boost">⚡</button>
+          <button class="touch-btn brake-btn" data-control="backward">▼</button>
+          <button class="touch-btn gas-btn" data-control="forward">▲</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal-backdrop hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>操作與玩法指南</h3>
+          <button id="help-close" class="zc-close">✕</button>
+        </div>
+        <ul class="help-list">
+          <li><strong>駕駛控制</strong>：使用 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向鍵控制賽博跑車。</li>
+          <li><strong>氮氣噴射</strong>：按住 <kbd>SHIFT</kbd> 啟動電漿推進，高速衝上飛車跳台或撞飛巨型 HAKU 方塊！</li>
+          <li><strong>飄移與煞車</strong>：按住 <kbd>SPACE</kbd> 甩尾煞車，輪胎會噴出霓虹火花。</li>
+          <li><strong>互動探索</strong>：把車開進任何發光地面感應圈，或直接點擊 3D 招牌，即可查看事業體、作品與社群詳細資訊並開啟連結。</li>
+          <li><strong>快速導覽</strong>：可點擊上方傳送按鈕瞬間移動到五大區域，或按 <kbd>C</kbd> 切換「等距俯視 / 賽車追尾 / 自由環繞」視角。</li>
+          <li><strong>遊樂場挑戰</strong>：撞倒 10 支霓虹保齡球瓶、衝過空中發光飛車圈、推倒能量積木塔、或是把電漿足球撞進球門得分！</li>
+        </ul>
+      </div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAKU® — 白空跨領域科技與事業生態系</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BH3OFko8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DoN0E-4h.css">
+  </head>
+  <body>
+    <!-- Silky Preloader Curtain -->
+    <div id="preloader" class="preloader">
+      <div class="preloader-inner">
+        <div class="preloader-brand">HAKU® // STUDIO ECOSYSTEM</div>
+        <div id="preloader-count" class="preloader-count">00</div>
+        <div class="preloader-bar">
+          <div id="preloader-fill" class="preloader-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Persistent Real-Time 3D WebGL Physics Canvas -->
+    <canvas id="lusion-canvas"></canvas>
+
+    <!-- Custom Magnetic Cursor -->
+    <div id="cursor-dot" class="cursor-dot"></div>
+    <div id="cursor-ring" class="cursor-ring">
+      <span id="cursor-label" class="cursor-label"></span>
+    </div>
+
+    <!-- Fixed Lusion-Style Top Header -->
+    <header id="site-header" class="site-header">
+      <a href="#hero" class="logo-link magnetic" data-cursor="TOP">
+        <span class="logo-word">HAKU<sup class="logo-reg">®</sup></span>
+        <span class="logo-tag">曾唯誠 · 白空生態系</span>
+      </a>
+
+      <div class="header-actions">
+        <button id="btn-pulse" class="pill-btn subtle magnetic" data-cursor="BLAST" title="觸發 3D 物理衝擊波 (Space)">
+          <span class="pill-dot"></span>
+          <span>PULSE</span>
+        </button>
+        <button id="btn-sound" class="pill-btn subtle magnetic" data-cursor="AUDIO" aria-label="切換環境音效">
+          <span class="sound-bars">
+            <i></i><i></i><i></i>
+          </span>
+          <span id="sound-text">SOUND OFF</span>
+        </button>
+        <button id="btn-menu" class="pill-btn primary magnetic" data-cursor="MENU">
+          <span id="menu-btn-text">MENU</span>
+          <span class="menu-dots">••</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scroll Progress Indicator (Right Edge) -->
+    <aside class="scroll-rail" aria-hidden="true">
+      <div class="scroll-rail-track">
+        <div id="scroll-rail-fill" class="scroll-rail-fill"></div>
+      </div>
+      <span id="scroll-pct" class="scroll-pct">00%</span>
+    </aside>
+
+    <!-- Full-Screen Curtain Navigation Menu -->
+    <div id="menu-overlay" class="menu-overlay" aria-hidden="true">
+      <div class="menu-curtain"></div>
+      <div class="menu-content">
+        <div class="menu-col-links">
+          <div class="micro-label">NAVIGATION // 導覽目錄</div>
+          <nav class="menu-nav">
+            <a href="#hero" class="menu-link" data-index="01"><span>序章 · 互動宇宙</span><small>HERO</small></a>
+            <a href="#about" class="menu-link" data-index="02"><span>人物誌與五階段</span><small>MANIFESTO</small></a>
+            <a href="#ecosystem" class="menu-link" data-index="03"><span>五大事業生態系</span><small>ECOSYSTEM</small></a>
+            <a href="#works" class="menu-link" data-index="04"><span>精選代表作品</span><small>FEATURED</small></a>
+            <a href="#contact" class="menu-link" data-index="05"><span>社群作品集與合作</span><small>CONTACT</small></a>
+          </nav>
+        </div>
+        <div class="menu-col-meta">
+          <div class="micro-label">DIRECT CHANNELS // 快速入口</div>
+          <div class="menu-quick-links">
+            <a href="https://designjarvis.com/" target="_blank" rel="noopener noreferrer">designjarvis.com ↗</a>
+            <a href="https://weiyan.designjarvis.com/" target="_blank" rel="noopener noreferrer">微研科技教育 WEIYAN ↗</a>
+            <a href="https://formosa31.com/" target="_blank" rel="noopener noreferrer">FORMOSA31 唯誠鐘錶 ↗</a>
+            <a href="https://github.com/exhakuoho/" target="_blank" rel="noopener noreferrer">GitHub @exhakuoho ↗</a>
+            <a href="https://www.instagram.com/hakuoho/" target="_blank" rel="noopener noreferrer">Instagram @hakuoho ↗</a>
+            <a href="https://lin.ee/rZW93KN" target="_blank" rel="noopener noreferrer">LINE 官方 @963fstuh ↗</a>
+          </div>
+          <p class="menu-motto">
+            「從做得出來，到讓別人接得住。」<br />
+            <span>AI 與企業營運管理中樞 · 策略 · 決策 · 資源整合</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Silky Full-Screen Case-Study Curtain Drawer -->
+    <div id="case-drawer" class="case-drawer" aria-hidden="true">
+      <div id="case-backdrop" class="case-backdrop"></div>
+      <article class="case-panel" role="dialog" aria-modal="true" aria-labelledby="cd-title">
+        <div class="case-panel-top">
+          <span id="cd-kicker" class="micro-label">CASE STUDY</span>
+          <button id="cd-close" class="pill-btn subtle magnetic" data-cursor="CLOSE">CLOSE ✕</button>
+        </div>
+        <div class="case-panel-body">
+          <h2 id="cd-title" class="cd-title">Title</h2>
+          <p id="cd-subtitle" class="cd-subtitle">Subtitle</p>
+          <p id="cd-summary" class="cd-summary"></p>
+
+          <div id="cd-metrics" class="cd-metrics"></div>
+          <div id="cd-highlights" class="cd-highlights"></div>
+          <div id="cd-tags" class="cd-tags"></div>
+          <div id="cd-links" class="cd-links"></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Main Scroll Content -->
+    <main id="smooth-content" class="smooth-content">
+      <!-- SECTION 01: HERO -->
+      <section id="hero" class="section hero-section" data-theme="light">
+        <div class="hero-top-meta">
+          <span class="micro-label">01 / INTERACTIVE REAL-TIME 3D</span>
+          <span class="micro-label">TAIWAN · ENGINEERING × AI × ECOSYSTEM</span>
+        </div>
+
+        <div class="hero-center">
+          <h1 class="hero-display">
+            <span class="line-wrap"><span class="line-inner">WE ENGINEER</span></span>
+            <span class="line-wrap"><span class="line-inner accent-text">LIVING SYSTEMS</span></span>
+          </h1>
+          <p class="hero-zh-title reveal-up">
+            曾唯誠 · 白空 HAKU — <span>「從做得出來，到讓別人接得住」</span>
+          </p>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-interact-hint">
+            <span class="pulse-ring-icon"></span>
+            <span>移動滑鼠撥動 3D 物理雕塑 · 點擊畫面釋放重力衝擊波</span>
+          </div>
+          <a href="#about" class="scroll-cue magnetic" data-cursor="SCROLL">
+            <span>SCROLL TO EXPLORE</span>
+            <span class="arrow-down">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- SECTION 02: MANIFESTO & 5-STAGE EVOLUTION -->
+      <section id="about" class="section about-section" data-theme="light">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-left">
+              <div class="micro-label reveal-up">02 / BEYOND VISIONS · 人物誌與中樞思維</div>
+              <h2 class="section-headline reveal-up">
+                跨足精密製造、AIoT 電控與科技教育，打造自主運轉的<span>事業生態系</span>。
+              </h2>
+              <p class="editorial-lead reveal-up">
+                我是曾唯誠（白空 HAKU）。從機械加工與 CNC 出發，一路跨越工業設計、電子電控、生成式 AI 與商業化創業。現在，我正在建構「AI 與企業營運管理中樞」，把知識、財務、專案與自動化連成一張可複製的網，讓每個事業體都能穩健獨立地成長。
+              </p>
+              <div class="about-cta-row reveal-up">
+                <a href="#ecosystem" class="pill-btn primary magnetic" data-cursor="EXPLORE">
+                  <span>探索五大事業體</span>
+                  <span>→</span>
+                </a>
+                <a href="https://designjarvis.com/" target="_blank" rel="noopener noreferrer" class="pill-btn subtle magnetic" data-cursor="OPEN ↗">
+                  <span>designjarvis.com ↗</span>
+                </a>
+              </div>
+            </div>
+            <div class="about-right-spacer" aria-hidden="true">
+              <!-- Leaves breathing space for the real-time GLSL Iridescent Liquid Sculpture -->
+              <div class="shader-caption">
+                <span class="micro-label">LIVE GLSL SHADER</span>
+                <span>AI CORE · MORPHING TO CURSOR VELOCITY</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Stage Evolution Strip -->
+          <div class="evolution-block">
+            <div class="block-header reveal-up">
+              <span class="micro-label">EVOLUTION TRAJECTORY // 五階段成長路徑</span>
+              <span class="micro-label">2018 — 2026+</span>
+            </div>
+            <div id="evolution-grid" class="evolution-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: FIVE BUSINESS ENTITIES -->
+      <section id="ecosystem" class="section ecosystem-section" data-theme="light">
+        <div class="container">
+          <div class="section-header-split reveal-up">
+            <div>
+              <div class="micro-label">03 / BUSINESS ECOSYSTEM · 五大事業體</div>
+              <h2 class="section-headline">五大事業引擎，<br />共享同一套 <span>AI 營運中樞</span>。</h2>
+            </div>
+            <p class="header-aside">
+              將滑鼠停留在任一事業體上，即時切換 3D 場景光影與材質色調；點擊展開完整介紹與官網入口。
+            </p>
+          </div>
+
+          <div id="ecosystem-list" class="ecosystem-list"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: FEATURED WORKS (Seamless Dark Obsidian Transition) -->
+      <section id="works" class="section works-section" data-theme="dark">
+        <div class="container">
+          <div class="section-header-split reveal-up">
+            <div>
+              <div class="micro-label dark-accent">04 / FEATURED WORK · 精選代表作品</div>
+              <h2 class="section-headline light-text">
+                從智慧工廠到九軸機器人，<br />每一件都<span>真實落地</span>。
+              </h2>
+            </div>
+            <p class="header-aside light-dim">
+              涵蓋工業 IIoT、AI 視覺辨識、原創 STEAM 教具、工業光影設計與 62 篇深度科學科普內容。
+            </p>
+          </div>
+
+          <div id="works-grid" class="works-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: SOCIAL MEDIA PORTFOLIO & CONTACT FINALE -->
+      <section id="contact" class="section contact-section" data-theme="dark">
+        <div class="container">
+          <div class="contact-hero reveal-up">
+            <div class="micro-label dark-accent">05 / SOCIAL PORTFOLIO & COLLABORATION</div>
+            <h2 class="finale-headline">
+              LET’S BUILD<br />
+              <span>SOMETHING REAL</span>
+            </h2>
+            <p class="finale-sub">
+              追蹤三大社群作品集頻道、查閱 GitHub 開源程式碼，或直接與白空團隊展開技術整合與教育合作。
+            </p>
+          </div>
+
+          <div id="social-list" class="social-list"></div>
+
+          <footer class="site-footer">
+            <div class="footer-left">
+              <span class="logo-word">HAKU<sup>®</sup></span>
+              <span>© 2026 曾唯誠（白空）· 跨領域事業生態系</span>
+            </div>
+            <div class="footer-right">
+              <span>THREE.JS + CANNON-ES + GLSL</span>
+              <a href="#hero" class="back-top magnetic" data-cursor="TOP">BACK TO TOP ↑</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

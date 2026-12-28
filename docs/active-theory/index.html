@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAKU // EXPERIMENTAL WEBGL ECOSYSTEM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&family=Syncopate:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-BjcZKrqj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-sT6u6HhR.css">
+  </head>
+  <body>
+    <!-- Boot / Neural Handshake Preloader -->
+    <div id="boot-screen" class="boot-screen">
+      <div class="boot-box">
+        <div class="boot-line">ACTIVE.CORE // INITIALIZING GPU PARTICLE MANIFOLD</div>
+        <div id="boot-pct" class="boot-pct">000%</div>
+        <div class="boot-bar"><div id="boot-fill" class="boot-fill"></div></div>
+        <div class="boot-sub">HAKU · 曾唯誠 · 跨領域事業生態系</div>
+      </div>
+    </div>
+
+    <!-- Persistent Experimental WebGL Canvas -->
+    <canvas id="active-canvas"></canvas>
+
+    <!-- Precision Sci-Fi Crosshair Cursor -->
+    <div id="crosshair" class="crosshair">
+      <span class="ch-h"></span>
+      <span class="ch-v"></span>
+      <span id="ch-tag" class="ch-tag"></span>
+    </div>
+
+    <!-- Top Sci-Fi HUD Bar -->
+    <header class="hud-top">
+      <button id="brand-home" class="brand-cluster" data-cursor="ORIGIN">
+        <span class="brand-diamond">◆</span>
+        <span class="brand-text">HAKU<span class="dim"> // CORE</span></span>
+        <span id="hud-chapter-code" class="chapter-pill">SYS.00 // ORIGIN</span>
+      </button>
+
+      <div class="hud-top-right">
+        <button id="btn-warp" class="hud-btn warp-btn" data-cursor="HOLD WARP">
+          <span class="btn-dot"></span>
+          <span>WARP</span>
+        </button>
+
+        <button id="btn-audio" class="hud-btn audio-btn" data-cursor="AUDIO">
+          <canvas id="osc-canvas" width="46" height="16"></canvas>
+          <span id="audio-label">AUDIO OFF</span>
+        </button>
+
+        <button id="btn-index" class="hud-btn index-btn" data-cursor="INDEX">
+          <span id="index-label">INDEX</span>
+          <span class="grid-icon">⊞</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Left Edge Chapter Rail -->
+    <nav id="side-rail" class="side-rail" aria-label="章節快速導覽"></nav>
+
+    <!-- Full-Viewport Spatial Stage (5 Chapters) -->
+    <main id="stage" class="stage">
+      <!-- CHAPTER 00: ORIGIN -->
+      <section class="chapter active" data-chapter="0">
+        <div class="origin-layout">
+          <div class="origin-eyebrow mono">
+            [ NODE: TAIWAN · 22.6273°N 120.3014°E · STATUS: ONLINE ]
+          </div>
+          <h1 class="origin-title scramble-target" data-text="HAKU NEURAL ECOSYSTEM">
+            HAKU NEURAL ECOSYSTEM
+          </h1>
+          <p class="origin-sub">
+            曾唯誠（白空）— 精密製造 × AIoT 電控 × 科技教育 × 系統型創業<br />
+            <span>「從做得出來，到讓別人接得住」</span>
+          </p>
+          <div class="origin-actions">
+            <button id="btn-enter-eco" class="cyber-cta primary" data-cursor="ENTER">
+              <span>EXPLORE ECOSYSTEM</span>
+              <span>→</span>
+            </button>
+            <button id="btn-origin-works" class="cyber-cta" data-cursor="ARCHIVE">
+              <span>VIEW ARCHIVE (06)</span>
+            </button>
+          </div>
+          <div class="origin-hint mono">
+            滾動滾輪或按 ↑↓ 切換空間維度 · 按住空白處或 SPACE 啟動超空間躍遷
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 01: EVOLUTION -->
+      <section class="chapter" data-chapter="1">
+        <div class="chapter-shell">
+          <div class="chapter-header">
+            <div class="mono accent-label">01 // EVOLUTION TRAJECTORY · 五階段成長軌跡</div>
+            <h2 class="chapter-title scramble-target" data-text="FROM CRAFT TO AUTONOMOUS SYSTEMS">
+              FROM CRAFT TO AUTONOMOUS SYSTEMS
+            </h2>
+            <p class="chapter-lead">
+              從機械與 CNC 精密加工起點，一路跨越產品設計、電控與技術創業，現正打造「AI 與企業營運管理中樞」，整合知識、財務、專案與自動化流程。
+            </p>
+          </div>
+          <div id="evolution-matrix" class="evolution-matrix"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 02: ECOSYSTEM (5 BUSINESS ENTITIES) -->
+      <section class="chapter" data-chapter="2">
+        <div class="chapter-shell">
+          <div class="chapter-header">
+            <div class="mono accent-label">02 // BUSINESS ECOSYSTEM · 五大事業體矩陣</div>
+            <h2 class="chapter-title scramble-target" data-text="FIVE INTERCONNECTED VENTURES">
+              FIVE INTERCONNECTED VENTURES
+            </h2>
+            <p class="chapter-lead">
+              滑鼠移至任一事業節點即可即時切換 3D 粒子宇宙光譜；點擊開啟完整技術檔案與官方傳送門。
+            </p>
+          </div>
+          <div id="ecosystem-grid" class="ecosystem-grid"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 03: ARCHIVE (6 FEATURED WORKS) -->
+      <section class="chapter" data-chapter="3">
+        <div class="chapter-shell">
+          <div class="chapter-header">
+            <div class="mono accent-label">03 // EXPERIMENTAL ARCHIVE · 精選代表作品</div>
+            <h2 class="chapter-title scramble-target" data-text="DEPLOYED SYSTEMS & HARDWARE">
+              DEPLOYED SYSTEMS &amp; HARDWARE
+            </h2>
+            <p class="chapter-lead">
+              涵蓋智慧工廠、九軸互動機器人、AIoT 智慧空間、工業光影設計、AI 視覺辨識與 62 篇深度科學科普。
+            </p>
+          </div>
+          <div id="archive-grid" class="archive-grid"></div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 04: TRANSMISSION (SOCIAL PORTFOLIO & CONTACT) -->
+      <section class="chapter" data-chapter="4">
+        <div class="chapter-shell narrow">
+          <div class="chapter-header">
+            <div class="mono accent-label">04 // TRANSMISSION UPLINK · 社群作品集與合作</div>
+            <h2 class="chapter-title scramble-target" data-text="ESTABLISH DIRECT CONNECTION">
+              ESTABLISH DIRECT CONNECTION
+            </h2>
+            <p class="chapter-lead">
+              三大 Instagram 頻道、GitHub 開源程式碼庫、LINE 官方帳號與跨界專案合作傳送門。
+            </p>
+          </div>
+          <div id="transmission-list" class="transmission-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Sci-Fi Telemetry & Chapter Timeline -->
+    <footer class="hud-bottom">
+      <div class="telemetry-left mono">
+        <span id="mouse-coords">X:+0.00 Y:+0.00</span>
+        <span class="sep">|</span>
+        <span>GPU: 13.5K PARTICLES</span>
+      </div>
+
+      <div id="chapter-timeline" class="chapter-timeline"></div>
+
+      <div class="telemetry-right">
+        <button id="btn-prev" class="nav-step" title="上一章節 (↑)" data-cursor="PREV">↑</button>
+        <button id="btn-next" class="nav-step" title="下一章節 (↓)" data-cursor="NEXT">↓</button>
+      </div>
+    </footer>
+
+    <!-- Full-Screen Matrix Index Overlay -->
+    <div id="index-overlay" class="overlay-backdrop" aria-hidden="true">
+      <div class="index-modal">
+        <div class="modal-top">
+          <span class="mono accent-label">SYSTEM INDEX // 快速導覽矩陣</span>
+          <button id="index-close" class="hud-btn" data-cursor="CLOSE">CLOSE [ESC]</button>
+        </div>
+        <div id="index-cards" class="index-cards"></div>
+        <div class="index-footer mono">
+          <span>DIRECT UPLINKS:</span>
+          <a href="https://designjarvis.com/" target="_blank" rel="noopener noreferrer">designjarvis.com ↗</a>
+          <a href="https://weiyan.designjarvis.com/" target="_blank" rel="noopener noreferrer">weiyan.designjarvis.com ↗</a>
+          <a href="https://formosa31.com/" target="_blank" rel="noopener noreferrer">formosa31.com ↗</a>
+          <a href="https://github.com/exhakuoho/" target="_blank" rel="noopener noreferrer">github.com/exhakuoho ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Glitch-Wipe Dossier Detail Modal -->
+    <div id="dossier-modal" class="overlay-backdrop" aria-hidden="true">
+      <article class="dossier-box" role="dialog" aria-modal="true" aria-labelledby="dos-title">
+        <div class="modal-top">
+          <span id="dos-code" class="mono accent-label">DOSSIER // ENT_01</span>
+          <button id="dos-close" class="hud-btn" data-cursor="CLOSE">CLOSE [ESC]</button>
+        </div>
+        <h2 id="dos-title" class="dos-title">Title</h2>
+        <p id="dos-sub" class="dos-sub">Subtitle</p>
+        <p id="dos-summary" class="dos-summary"></p>
+
+        <div id="dos-specs" class="dos-specs"></div>
+        <div id="dos-highlights" class="dos-highlights"></div>
+        <div id="dos-tags" class="dos-tags"></div>
+        <div id="dos-links" class="dos-links"></div>
+      </article>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAKU // 04 — 曾唯誠 白空作品集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CJabIGqj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cm_3C5Wq.css">
+  </head>
+  <body>
+    <!-- F1 5-Red-Lights-Out Preloader -->
+    <div id="f1-preloader" class="f1-preloader">
+      <div class="gantry-box">
+        <div class="gantry-label mono">HAKU // PIT WALL TELEMETRY · STARTING GRID</div>
+        <div class="lights-row">
+          <span class="f1-light"></span>
+          <span class="f1-light"></span>
+          <span class="f1-light"></span>
+          <span class="f1-light"></span>
+          <span class="f1-light"></span>
+        </div>
+        <div id="gantry-status" class="gantry-status">LIGHTS SEQUENCE</div>
+      </div>
+    </div>
+
+    <!-- High-Speed Acid-Volt Diagonal Wipe Curtain -->
+    <div id="speed-wipe" class="speed-wipe" aria-hidden="true">
+      <div class="wipe-stripe"></div>
+      <div class="wipe-word">HAKU // 04</div>
+    </div>
+
+    <!-- Persistent Topographic Contour + DRS Speed Lines Canvas -->
+    <canvas id="contour-canvas"></canvas>
+
+    <!-- Fixed Lando-Style Motorsport Header -->
+    <header id="site-header" class="site-header">
+      <a href="#hero" class="brand-lockup">
+        <span class="brand-num">04</span>
+        <span class="brand-text">
+          <strong>HAKU</strong>
+          <small class="mono">曾唯誠 · PORTFOLIO</small>
+        </span>
+      </a>
+
+      <div class="live-telemetry mono">
+        <span class="live-dot"></span>
+        <span id="telem-speed">286 KM/H</span>
+        <span class="sep">/</span>
+        <span id="telem-sector">SECTOR 01</span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-drs" class="race-btn volt-outline" title="啟動 DRS 極速尾流 (Space)">
+          <span>DRS ⚡</span>
+        </button>
+        <button id="btn-sound" class="race-btn">
+          <span id="sound-label">RADIO OFF</span>
+        </button>
+        <button id="btn-menu" class="menu-square" aria-label="開啟主選單">
+          <span id="menu-txt">MENU</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Screen Split Racing Menu Overlay -->
+    <div id="menu-overlay" class="menu-overlay" aria-hidden="true">
+      <div class="menu-inner">
+        <div class="menu-col-main">
+          <div class="mono volt-tag">NAVIGATION // RACE TRACK MAP</div>
+          <nav class="mega-nav">
+            <a href="#hero" class="mega-nav-link"><span>01</span><strong>START GRID · 首頁</strong></a>
+            <a href="#portfolio" class="mega-nav-link"><span>02</span><strong>ON TRACK · 精選作品集</strong></a>
+            <a href="#ecosystem" class="mega-nav-link"><span>03</span><strong>OFF TRACK · 五大事業體</strong></a>
+            <a href="#journey" class="mega-nav-link"><span>04</span><strong>LAP DATA · 五階段演進</strong></a>
+            <a href="#social" class="mega-nav-link"><span>05</span><strong>PIT WALL · 社群與聯絡</strong></a>
+          </nav>
+        </div>
+        <div class="menu-col-side">
+          <div class="mono volt-tag">DIRECT TELEMETRY LINKS</div>
+          <div class="menu-directs">
+            <a href="https://designjarvis.com/" target="_blank" rel="noopener noreferrer">designjarvis.com ↗</a>
+            <a href="https://weiyan.designjarvis.com/" target="_blank" rel="noopener noreferrer">微研科技教育 WEIYAN ↗</a>
+            <a href="https://formosa31.com/" target="_blank" rel="noopener noreferrer">FORMOSA31 唯誠鐘錶 ↗</a>
+            <a href="https://github.com/exhakuoho/" target="_blank" rel="noopener noreferrer">GitHub @exhakuoho ↗</a>
+            <a href="https://www.instagram.com/hakuoho/" target="_blank" rel="noopener noreferrer">Instagram @hakuoho ↗</a>
+            <a href="https://lin.ee/rZW93KN" target="_blank" rel="noopener noreferrer">LINE 官方 @963fstuh ↗</a>
+          </div>
+          <div class="menu-quote">
+            「從做得出來，到讓別人接得住。」
+            <span class="mono">HAKU TSENG // TAIWAN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Case-Study Telemetry Sheet Modal -->
+    <div id="case-modal" class="case-modal" aria-hidden="true">
+      <div id="case-backdrop" class="case-backdrop"></div>
+      <article class="case-sheet" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+        <div class="cs-header">
+          <span id="cs-cat" class="mono volt-tag">01 // SMART FACTORY</span>
+          <button id="cs-close" class="race-btn">CLOSE [ESC]</button>
+        </div>
+        <div class="cs-body">
+          <div id="cs-num" class="cs-ghost-num">01</div>
+          <h2 id="cs-title" class="cs-title">FACTORY JARVIS</h2>
+          <p id="cs-zh" class="cs-zh">智慧工廠產線與數位孿生架構</p>
+          <p id="cs-summary" class="cs-summary"></p>
+          <div id="cs-specs" class="cs-specs"></div>
+          <div id="cs-tags" class="cs-tags"></div>
+          <div id="cs-links" class="cs-links"></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Main Scroll Flow -->
+    <main class="page-flow">
+      <!-- SECTION 01: HERO (Carbon Dark + Acid Volt) -->
+      <section id="hero" class="hero-section" data-sector="SECTOR 01 · GRID">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div class="hero-kicker mono">
+              <span class="volt-pill">ON TRACK</span>
+              <span>ENGINEERING × AIOT × ECOSYSTEM PORTFOLIO</span>
+            </div>
+
+            <h1 class="mega-hero-title">
+              <span class="t-volt">HAKU</span>
+              <span class="t-white">PORTFOLIO</span>
+            </h1>
+
+            <p class="hero-manifesto">
+              <strong>曾唯誠（白空）</strong> — 跨足精密製造、AIoT 電控、科技教育與多事業體經營的系統型工程創業者。
+              <span class="quote-highlight">「從做得出來，到讓別人接得住」</span>
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#portfolio" class="mega-cta volt">
+                <span>VIEW WORKS [06]</span>
+                <span>↓</span>
+              </a>
+              <button id="btn-hero-drs" class="mega-cta outline">
+                <span>ENGAGE DRS BOOST ⚡</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Real-Time Three.js 3D Carbon-Volt Aero Sculpture -->
+          <div class="hero-right">
+            <div class="aero-stage">
+              <canvas id="aero-canvas"></canvas>
+              <div class="aero-corner tl mono">AERO.04 // CARBON</div>
+              <div class="aero-corner br mono">MOVE CURSOR TO TILT</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pit-Wall Key Stats Strip -->
+        <div class="pit-stats">
+          <div class="pit-stat">
+            <span class="mono">01 / VENTURES</span>
+            <strong>05 大事業體</strong>
+          </div>
+          <div class="pit-stat">
+            <span class="mono">02 / SYSTEMS</span>
+            <strong>06 核心落地作品</strong>
+          </div>
+          <div class="pit-stat">
+            <span class="mono">03 / SCIENCE MEDIA</span>
+            <strong>62 篇硬核科普</strong>
+          </div>
+          <div class="pit-stat highlight">
+            <span class="mono">04 / ACTIVE MODE</span>
+            <strong>AI 企業營運中樞</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- KINETIC DUAL ANGLED F1 MARQUEE RIBBONS -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-strip volt-strip">
+          <div id="marquee-track-1" class="marquee-track">
+            <span>ON TRACK · FACTORY JARVIS · PANDA 9-AXIS · SMART HOME · SWIRL LAMP · COIL AI · 62 ENGINEERING ESSAYS · </span>
+            <span>ON TRACK · FACTORY JARVIS · PANDA 9-AXIS · SMART HOME · SWIRL LAMP · COIL AI · 62 ENGINEERING ESSAYS · </span>
+          </div>
+        </div>
+        <div class="marquee-strip dark-strip">
+          <div id="marquee-track-2" class="marquee-track reverse">
+            <span>OFF TRACK · 白空科研 R&amp;D LAB · DESIGNJARVIS · 微研科技教育 WEIYAN · FORMOSA31 唯誠鐘錶 · 高科大 406LAB · </span>
+            <span>OFF TRACK · 白空科研 R&amp;D LAB · DESIGNJARVIS · 微研科技教育 WEIYAN · FORMOSA31 唯誠鐘錶 · 高科大 406LAB · </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 02: ON TRACK // PORTFOLIO WORKS -->
+      <section id="portfolio" class="portfolio-section" data-sector="SECTOR 02 · WORKS">
+        <div class="container">
+          <div class="sec-head-row">
+            <div>
+              <div class="mono volt-tag">ON TRACK // SELECTED WORKS · 2025–2026</div>
+              <h2 class="sec-mega-title">DEPLOYED <span>PORTFOLIO</span></h2>
+            </div>
+
+            <!-- Interactive Category Filters -->
+            <div id="work-filters" class="filter-bar" role="tablist" aria-label="作品分類篩選">
+              <button class="filter-btn active" data-filter="all">ALL [06]</button>
+              <button class="filter-btn" data-filter="ai">AI &amp; IIOT [03]</button>
+              <button class="filter-btn" data-filter="robotics">ROBOTICS [01]</button>
+              <button class="filter-btn" data-filter="design">DESIGN [01]</button>
+              <button class="filter-btn" data-filter="media">SCIENCE [01]</button>
+            </div>
+          </div>
+
+          <div id="works-grid" class="works-grid"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: OFF TRACK // FIVE BUSINESS ENTITIES + 5-STAGE LAPS (High-Contrast Chalk Flip!) -->
+      <section id="ecosystem" class="ecosystem-section light-surface" data-sector="SECTOR 03 · ECOSYSTEM">
+        <div class="container">
+          <div class="sec-head-row dark-ink">
+            <div>
+              <div class="mono ink-tag">OFF TRACK // FIVE BUSINESS ENTITIES</div>
+              <h2 class="sec-mega-title dark-ink">BUSINESS <span class="ink-highlight">ECOSYSTEM</span></h2>
+            </div>
+            <p class="sec-aside-dark">
+              五大事業體共享同一套「AI 與企業營運管理中樞」，從精密製造、智慧電控、STEAM 教育、鐘錶零售到產學研究形成正向飛輪。
+            </p>
+          </div>
+
+          <div id="ecosystem-grid" class="ecosystem-grid"></div>
+
+          <!-- 5-Stage Lap Telemetry Timeline -->
+          <div id="journey" class="laps-block">
+            <div class="laps-head">
+              <span class="mono ink-tag">LAP TELEMETRY // 五階段成長路徑</span>
+              <h3 class="laps-title">EVOLUTION FROM CRAFTSMAN TO ECOSYSTEM ARCHITECT</h3>
+            </div>
+            <div id="laps-grid" class="laps-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: PIT WALL // SOCIAL MEDIA PORTFOLIO & CONTACT FINALE -->
+      <section id="social" class="social-section" data-sector="SECTOR 04 · PIT WALL">
+        <div class="container">
+          <div class="finale-head">
+            <div class="mono volt-tag">PIT WALL // SOCIAL PORTFOLIO &amp; DIRECT CONTACT</div>
+            <h2 class="finale-mega">
+              READY TO<br />
+              <span>BUILD FAST?</span>
+            </h2>
+            <p class="finale-lead">
+              追蹤三大社群作品集帳號、查閱 GitHub 開源程式碼，或透過官方 LINE 與表單直接展開跨界技術與課程合作。
+            </p>
+          </div>
+
+          <div id="social-grid" class="social-grid"></div>
+
+          <footer class="race-footer">
+            <div class="rf-brand">
+              <span class="brand-num">04</span>
+              <div>
+                <strong>HAKU TSENG · 白空生態系</strong>
+                <span class="mono">© 2026 ALL SYSTEMS OPERATIONAL · TAIWAN</span>
+              </div>
+            </div>
+            <div class="rf-right">
+              <a href="https://designjarvis.com/" target="_blank" rel="noopener noreferrer" class="mono">DESIGNJARVIS.COM ↗</a>
+              <a href="#hero" class="back-top-btn mono">BACK TO GRID ↑</a>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

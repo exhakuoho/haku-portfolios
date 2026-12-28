@@ -1,0 +1,230 @@
+export const PORTFOLIO_WORKS = [
+  {
+    id: 'factory-jarvis',
+    num: '01',
+    filter: 'ai',
+    category: 'IIOT // SMART FACTORY',
+    year: '2026',
+    title: 'FACTORY JARVIS',
+    zhTitle: '智慧工廠產線與數位孿生架構',
+    tagline: '即時產線可視化 × 智慧換料 × 3D 列印排程自動化',
+    summary:
+      '為中小型製造現場打造的智慧化整合系統，將設備感測、排程管理與產線架構圖解整合成高效率決策中樞，讓傳統加工流程全面邁向可追蹤、可預測的智慧製造。',
+    specs: [
+      { k: 'SECTOR', v: 'DesignJarvis 智慧製造' },
+      { k: 'CORE TECH', v: 'IIoT 感測 · 產線圖解架構 · 自動化排程' },
+      { k: 'IMPACT', v: '整合智慧換料監控與 3D 列印排程管理' },
+    ],
+    tags: ['Factory Jarvis', 'IIoT', '智慧製造', '數位架構'],
+    accent: '#d2ff00',
+    motif: 'grid',
+    links: [
+      { label: 'LAUNCH FACTORY JARVIS', url: 'https://factoryjarvis.designjarvis.com/', primary: true },
+      { label: 'GITHUB DIAGRAM REPO', url: 'https://github.com/exhakuoho/factoryjarvis-diagram' },
+    ],
+  },
+  {
+    id: 'panda-robotics',
+    num: '02',
+    filter: 'robotics',
+    category: 'ROBOTICS // STEAM HARDWARE',
+    year: '2026',
+    title: 'PANDA 9-AXIS & MTC V2',
+    zhTitle: '九軸互動式人形機器人 × AI 自走車平台',
+    tagline: '微研原創教學機器人家族 — 組裝 · 動作 · 感測 · AI 視覺',
+    summary:
+      '從零自研的模組化 AI×STEAM 教學硬體生態，涵蓋九軸關節組裝、PWM 伺服動作控制、感測避障與電腦視覺辨識，已成功應用於多梯次常態班與偏鄉 AI 機器人營隊。',
+    specs: [
+      { k: 'SECTOR', v: '微研科技教育 WEIYAN' },
+      { k: 'MODULES', v: 'PANDA 組裝 / 動作 / 感測 / 視覺 · MTC V2' },
+      { k: 'DEPLOYED', v: 'AI 自走車常態班 · 偏鄉 AI 機器人營隊' },
+    ],
+    tags: ['九軸機器人', 'MTC V2', 'PWM伺服', 'AI視覺'],
+    accent: '#00f0b5',
+    motif: 'rings',
+    links: [
+      { label: '九軸 PANDA 介紹頁', url: 'https://weiyan.designjarvis.com/tool/humanoid-robot', primary: true },
+      { label: 'MTC V2 教具頁', url: 'https://weiyan.designjarvis.com/tool/mtc-v2' },
+      { label: 'AI 自走車常態班', url: 'https://weiyan-aicar-2026.pages.dev/' },
+    ],
+  },
+  {
+    id: 'smarthome-guardian',
+    num: '03',
+    filter: 'ai',
+    category: 'AIOT // SMART SPACE',
+    year: '2026',
+    title: 'SMART HOME & GUARDIAN',
+    zhTitle: 'AIoT 智慧家居與「守家」主動安全系統',
+    tagline: '空間感測節點 × 主動異常告警 × 跨裝置連動',
+    summary:
+      '結合嵌入式感測硬體、即時告警機制與直覺化操控介面，讓居住與工作空間從被動遙控進化為主動感知與守護。',
+    specs: [
+      { k: 'SECTOR', v: 'DesignJarvis AIoT 系統' },
+      { k: 'CORE TECH', v: '感測節點 · 雲端告警 · 跨裝置介面' },
+      { k: 'OPEN CODE', v: 'github.com/exhakuoho/home-guardian' },
+    ],
+    tags: ['Smart Home', 'Home Guardian', 'AIoT', '空間守護'],
+    accent: '#a3ff12',
+    motif: 'radar',
+    links: [
+      { label: 'SMART HOME 入口', url: 'https://smarthome.designjarvis.com/', primary: true },
+      { label: 'HOME GUARDIAN 守家', url: 'https://home.designjarvis.com/homeguardian/' },
+      { label: 'GITHUB REPO', url: 'https://github.com/exhakuoho/home-guardian' },
+    ],
+  },
+  {
+    id: 'industrial-trio',
+    num: '04',
+    filter: 'design',
+    category: 'PRODUCT DESIGN // SUSTAINABILITY',
+    year: '2025–26',
+    title: 'SWIRL LAMP · ECOTRAKER · FLEXPRO',
+    zhTitle: '光影結構燈具 × 永續追蹤 × 彈性工程設計',
+    tagline: '橫跨 3D 結構美學、環境永續與模組化工程的三部曲',
+    summary:
+      '完整展現從實體工業設計到數位產品開發的跨域能力：結合 3D 螺旋光影結構的 Swirl Lamp、環境永續數據平台 EcoTraker 以及強調結構靈活性的 FlexPro。',
+    specs: [
+      { k: 'SECTOR', v: 'DesignJarvis × 白空科研' },
+      { k: 'WORKS', v: 'Swirl Lamp · EcoTraker · FlexPro' },
+      { k: 'CRAFT', v: '3D 結構設計 · 光學美學 · 前端整合' },
+    ],
+    tags: ['Swirl Lamp', 'EcoTraker', 'FlexPro', '工業設計'],
+    accent: '#ff5e36',
+    motif: 'spiral',
+    links: [
+      { label: 'SWIRL LAMP', url: 'https://swirl-lamp.designjarvis.com/', primary: true },
+      { label: 'ECOTRAKER', url: 'https://ecotraker.designjarvis.com/' },
+      { label: 'FLEXPRO', url: 'https://flexpro.designjarvis.com/' },
+    ],
+  },
+  {
+    id: 'coil-ai-ops',
+    num: '05',
+    filter: 'ai',
+    category: 'COMPUTER VISION // AI OPS',
+    year: '2026',
+    title: 'COIL DRAWING AI & OPS HUB',
+    zhTitle: '線圈工程圖面辨識 × AI 自動化營運工具',
+    tagline: '電腦視覺輔助工程判讀 × CourseOps 營運儀表板 × Bot',
+    summary:
+      '針對真實工業現場與團隊營運痛點打造的高效 AI 工具矩陣，包含線圈工程圖面自動辨識系統、CourseOps 課程營運儀表板與 DesignJarvis 自動化 Discord Bot。',
+    specs: [
+      { k: 'SECTOR', v: 'AI 與企業營運管理中樞' },
+      { k: 'TOOLS', v: 'Coil Drawing AI · CourseOps · Discord Bot' },
+      { k: 'GOAL', v: '大幅壓縮工程判讀與團隊營運管理時間' },
+    ],
+    tags: ['AI視覺辨識', 'Coil Drawing', 'CourseOps', '自動化'],
+    accent: '#38bdf8',
+    motif: 'matrix',
+    links: [
+      { label: '開啟線圈圖面辨識', url: 'https://coil-drawing-assistant.pages.dev/', primary: true },
+      { label: 'GITHUB 開源庫', url: 'https://github.com/exhakuoho/' },
+    ],
+  },
+  {
+    id: 'science-62',
+    num: '06',
+    filter: 'media',
+    category: 'SCIENCE MEDIA // 62 ESSAYS',
+    year: '2026',
+    title: '62 ENGINEERING ESSAYS',
+    zhTitle: '微研 62 篇每日硬核工程與生活物理科普',
+    tagline: '56 篇原創深度圖解專欄 ＋ 6 篇系統實作教材',
+    summary:
+      '用工程師視角拆解 CNC 刀尖半徑、軸承三次方壽命定律、馬達微步扭矩、鎖螺絲九成摩擦損耗與微波爐量光速，讓硬核物理變得極具傳播力與啟發性。',
+    specs: [
+      { k: 'SECTOR', v: '微研科技教育自媒體矩陣' },
+      { k: 'VOLUME', v: '56 篇每日科普 ＋ 6 篇互動教學資源' },
+      { k: 'TOPICS', v: '機械加工 · 機器人 · 電子韌體 · 生活物理' },
+    ],
+    tags: ['62篇科普', '工程視角', '生活物理', '圖解實驗'],
+    accent: '#ffd000',
+    motif: 'waves',
+    links: [
+      { label: '瀏覽全部 62 篇科普', url: 'https://weiyan.designjarvis.com/resources', primary: true },
+      { label: '微研 IG @weiyan_aixsteam', url: 'https://www.instagram.com/weiyan_aixsteam/' },
+    ],
+  },
+];
+
+export const BUSINESS_ENTITIES = [
+  {
+    code: 'TEAM 01',
+    name: '白空科研 R&D Lab',
+    en: 'ENGINEERING · DESIGN · MANUFACTURING',
+    pillar: '工程 · 設計 · 製造',
+    desc: '硬體結構研發、快速原型打樣，並經營 R3D 霧面 PLA / 亮面 PETG / 耐高溫 PLA 專業 3D 列印耗材賣場。',
+    tags: ['R3D 線材', '機構研發', '優選 R&D Lab'],
+    links: [
+      { label: 'R3D 霧面 PLA', url: 'https://myship.7-11.com.tw/general/detail/GM2610258526416', primary: true },
+      { label: 'PETG', url: 'https://myship.7-11.com.tw/general/detail/GM2610258526458' },
+      { label: '耐高溫 PLA', url: 'https://myship.7-11.com.tw/general/detail/GM2610248510352' },
+    ],
+  },
+  {
+    code: 'TEAM 02',
+    name: 'DesignJarvis',
+    en: 'AI · EMBEDDED CONTROL · SMART SYSTEMS',
+    pillar: 'AI · 電控 · 智慧系統',
+    desc: '智慧化設計整合品牌，專攻 AIoT 軟硬體整合、Factory Jarvis 智慧工廠與企業自動化營運系統。',
+    tags: ['AIoT', 'Factory Jarvis', 'Smart Home'],
+    links: [
+      { label: '官網入口', url: 'https://home.designjarvis.com/', primary: true },
+      { label: 'IG @designjarvis', url: 'https://www.instagram.com/designjarvis/' },
+    ],
+  },
+  {
+    code: 'TEAM 03',
+    name: '微研科技教育 WEIYAN',
+    en: 'CURRICULUM · HARDWARE KITS · TALENT',
+    pillar: '課程 · 教具 · 人才',
+    desc: '自研九軸 PANDA 機器人、MTC V2 與微型射出機教具，推動 AI×STEAM 常態班、偏鄉營隊與 62 篇科普專欄。',
+    tags: ['AI×STEAM', '自研教具', '62篇科普'],
+    links: [
+      { label: '微研官網', url: 'https://weiyan.designjarvis.com/', primary: true },
+      { label: 'LINE @963fstuh', url: 'https://lin.ee/rZW93KN' },
+    ],
+  },
+  {
+    code: 'TEAM 04',
+    name: 'FORMOSA31 唯誠鐘錶',
+    en: 'PRECISION HOROLOGY · INDUSTRY · COMMERCE',
+    pillar: '產業 · 製造 · 商業',
+    desc: '結合精密加工基因與實體鐘錶零售服務，導入 1,880+ 數位商品目錄、品牌官網與門市員工數位工作台。',
+    tags: ['唯誠鐘錶', '1,880+ 商品', '數位商業'],
+    links: [
+      { label: 'FORMOSA31 官網', url: 'https://formosa31.com/', primary: true },
+      { label: '精選錶款', url: 'https://formosa31.com/watches' },
+    ],
+  },
+  {
+    code: 'TEAM 05',
+    name: '高科大研究 × 406LAB',
+    en: 'RESEARCH · VALIDATION · TECH TRANSFER',
+    pillar: '研究 · 實驗 · 技術轉移',
+    desc: '事業生態系研發驗證基座，累積 2024 & 2025 TIE 台灣創新技術博覽會、最佳技術獎與工研院多項 AI 實務認證。',
+    tags: ['TIE 博覽會', '最佳技術獎', '工研院 AI 認證'],
+    links: [
+      { label: '406LAB 入口', url: 'https://406lab.designjarvis.com/', primary: true },
+    ],
+  },
+];
+
+export const EVOLUTION_LAPS = [
+  { lap: 'LAP 01', role: '技術累積者', en: 'CNC & PRECISION CRAFT', detail: '機械結構、CNC 精密加工與製造工藝基礎' },
+  { lap: 'LAP 02', role: '跨領域工程師', en: 'DESIGN × ELECTRONICS × AIOT', detail: '產品設計、電子電控與 AIoT 軟硬體整合' },
+  { lap: 'LAP 03', role: '技術創業者', en: 'PRODUCTS & BRANDING', detail: '客製研發、自有產品開發與品牌商業化' },
+  { lap: 'LAP 04', role: '系統型企業經營者', en: 'AI OPS CORE [CURRENT]', detail: '制度、授權、財務、人才與 AI 協作中樞', active: true },
+  { lap: 'LAP 05', role: '事業生態系建立者', en: 'AUTONOMOUS ECOSYSTEM', detail: '跨企業資源整合與組織自主運作藍圖' },
+];
+
+export const SOCIAL_CHANNELS = [
+  { code: '01', platform: 'INSTAGRAM · PERSONAL', handle: '@hakuoho', desc: '白空個人創作、創業日常與開發紀實', url: 'https://www.instagram.com/hakuoho/' },
+  { code: '02', platform: 'INSTAGRAM · STUDIO', handle: '@designjarvis', desc: '智慧化設計整合與 AIoT 軟硬體原型', url: 'https://www.instagram.com/designjarvis/' },
+  { code: '03', platform: 'INSTAGRAM · EDTECH', handle: '@weiyan_aixsteam', desc: '微研 AI×STEAM 實作課堂與 Reels 科普', url: 'https://www.instagram.com/weiyan_aixsteam/' },
+  { code: '04', platform: 'GITHUB · CODEBASE', handle: 'github.com/exhakuoho', desc: '全端系統、機器人營隊與 AI 自動化原始碼', url: 'https://github.com/exhakuoho/' },
+  { code: '05', platform: 'LINE OFFICIAL', handle: '@963fstuh', desc: '微研科技教育官方 LINE · 課程與合作聯繫', url: 'https://lin.ee/rZW93KN' },
+  { code: '06', platform: 'FACEBOOK · PAGES', handle: 'Weiyan 微研 / FORMOSA31', desc: '品牌活動紀錄、教學花絮與鐘錶服務', url: 'https://www.facebook.com/profile.php?id=61592772120735' },
+  { code: '07', platform: 'COMMISSION & HIRE', handle: '合作與招募傳送門', desc: '專案委託、企業內訓、營隊合作或加入團隊', url: 'https://docs.google.com/forms/d/e/1FAIpQLSefleubXqQhrU0ENegld88i3MlpzdKTO9B2RHrFzh6KoZZIrA/viewform' },
+];

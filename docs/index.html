@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAKU 白空 // 5-in-1 互動作品集總展館</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700;900&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #06070c;
+        --panel: rgba(15, 18, 30, 0.78);
+        --line: rgba(148, 163, 184, 0.18);
+        --text: #f4f6ff;
+        --dim: #94a3b8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.12), transparent 40%),
+          radial-gradient(circle at 84% 18%, rgba(210, 255, 0, 0.08), transparent 36%),
+          radial-gradient(circle at 50% 90%, rgba(212, 155, 75, 0.1), transparent 44%),
+          var(--bg);
+        color: var(--text);
+        font-family: 'Noto Sans TC', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 40px) 64px;
+      }
+      .top-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        letter-spacing: 2.2px;
+        color: #38bdf8;
+        margin-bottom: 12px;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-family: 'Syne', 'Noto Sans TC', sans-serif;
+        font-size: clamp(32px, 5.4vw, 64px);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+      }
+      h1 span { color: #d2ff00; }
+      .lead {
+        margin: 0 0 42px;
+        max-width: 680px;
+        font-size: 15.5px;
+        line-height: 1.75;
+        color: #cbd5e1;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 26px 24px 24px;
+        border-radius: 18px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        text-decoration: none;
+        color: inherit;
+        backdrop-filter: blur(12px);
+        overflow: hidden;
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+      }
+      .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--accent);
+      }
+      .card:hover {
+        transform: translateY(-7px);
+        border-color: var(--accent);
+        box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55), 0 0 32px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 1.4px;
+        color: var(--accent);
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 900;
+        color: #fff;
+      }
+      .card .ref {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        color: var(--dim);
+        margin-bottom: 14px;
+      }
+      .card p {
+        margin: 0 0 18px;
+        font-size: 13.5px;
+        line-height: 1.7;
+        color: #cbd5e1;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      .tags span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10.5px;
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--line);
+        color: #dbeafe;
+      }
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .card:hover .cta span:last-child {
+        transform: translateX(5px);
+      }
+      .cta span:last-child {
+        transition: transform 0.25s ease;
+      }
+      footer {
+        margin-top: 52px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        color: var(--dim);
+      }
+      footer a {
+        color: #38bdf8;
+        text-decoration: none;
+      }
+      footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top-kicker">HAKU // TSENG WEICHENG · INTERACTIVE PORTFOLIO COLLECTION</div>
+      <h1>白空 HAKU <span>5-IN-1</span> 互動作品集</h1>
+      <p class="lead">
+        曾唯誠（白空）— 跨足精密製造、AIoT 電控、微研科技教育與多事業體經營。「從做得出來，到讓別人接得住」。以下五套完整互動網站皆已打包上線，點擊任一卡片即可直接體驗！
+      </p>
+
+      <div class="grid">
+        <a class="card" href="./lando-norris/" style="--accent: #d2ff00">
+          <div>
+            <div class="card-top"><span>EDITION 05</span><span>F1 MOTORSPORT</span></div>
+            <h2>HAKU // 04 賽車作品集</h2>
+            <div class="ref">INSPIRED BY LANDO NORRIS (landonorris.com)</div>
+            <p>F1 五盞紅燈起跑進場、酸性螢光黃 × 碳纖黑超大號排版、DRS 350 KM/H 尾流衝刺、3D 碳纖空力雕塑、分類篩選與粉筆白高反差翻轉區。</p>
+            <div class="tags"><span>Three.js</span><span>DRS 尾流</span><span>斜切極速轉場</span><span>F1 音效</span></div>
+          </div>
+          <div class="cta"><span>ENTER EDITION 05</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="./steampunk-igloo/" style="--accent: #e8a848">
+          <div>
+            <div class="card-top"><span>EDITION 04</span><span>STEAMPUNK WEBGL</span></div>
+            <h2>HAKU FOUNDRY 蒸氣機械工坊</h2>
+            <div class="ref">INSPIRED BY IGLOO INC. (igloo.inc) × STEAMPUNK</div>
+            <p>純 WebGL 垂直四層下潛空間、程式化真齒輪黃銅星盤、訂製 GLSL 熔銅熱浪 3D Shader 文字、五大懸浮玻璃展示艙與蒸氣洩壓閥音效。</p>
+            <div class="tags"><span>程式化真齒輪</span><span>GLSL 文字</span><span>5大3D展示艙</span><span>鐘錶音效</span></div>
+          </div>
+          <div class="cta"><span>ENTER EDITION 04</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="./active-theory/" style="--accent: #38bdf8">
+          <div>
+            <div class="card-top"><span>EDITION 03</span><span>EXPERIMENTAL GPU</span></div>
+            <h2>HAKU // NEURAL ECOSYSTEM</h2>
+            <div class="ref">INSPIRED BY ACTIVE THEORY (activetheory.net)</div>
+            <p>13,500 顆 GPU 即時變形粒子星雲、五大空間拓撲章節飛行、長按超空間躍遷（HOLD TO WARP）、RGB 色差後製與即時音訊示波器。</p>
+            <div class="tags"><span>13.5K GPU粒子</span><span>RGB 色差</span><span>SPACE 躍遷</span><span>動態解碼字</span></div>
+          </div>
+          <div class="cta"><span>ENTER EDITION 03</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="./lusion/" style="--accent: #6366f1">
+          <div>
+            <div class="card-top"><span>EDITION 02</span><span>CREATIVE STUDIO</span></div>
+            <h2>HAKU® 零重力 3D 雕塑官網</h2>
+            <div class="ref">INSPIRED BY LUSION (lusion.co)</div>
+            <p>32 件高光電鈷藍與鏡面鉻 3D 雕塑即時滑鼠物理碰撞、自訂 GLSL 液態虹彩核心、冷白瓷 → 深邃黑曜石絲滑光暗轉場與磁吸雙環游標。</p>
+            <div class="tags"><span>cannon-es 物理</span><span>Studio HDRI</span><span>GLSL 液態球</span><span>磁吸游標</span></div>
+          </div>
+          <div class="cta"><span>ENTER EDITION 02</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="./bruno-simon/" style="--accent: #f43f8e">
+          <div>
+            <div class="card-top"><span>EDITION 01</span><span>PLAYABLE 3D CAR</span></div>
+            <h2>HAKU 白空 3D 賽博駕駛世界</h2>
+            <div class="ref">INSPIRED BY BRUNO SIMON (bruno-simon.com)</div>
+            <p>開著賽博霓虹跑車撞飛巨型 3D「H A K U」方塊、馳騁五大事業體與作品大道，還能挑戰霓虹跳台光圈、10 瓶保齡球、積木塔與電漿足球！</p>
+            <div class="tags"><span>RaycastVehicle</span><span>16 互動地標</span><span>UnrealBloom</span><span>2D 雷達</span></div>
+          </div>
+          <div class="cta"><span>ENTER EDITION 01</span><span>→</span></div>
+        </a>
+      </div>
+
+      <footer>
+        <span>© 2026 曾唯誠（白空 HAKU）· 五大事業生態系作品集</span>
+        <div>
+          <a href="https://github.com/exhakuoho/haku-portfolios" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+          &nbsp;·&nbsp;
+          <a href="https://designjarvis.com/" target="_blank" rel="noopener noreferrer">designjarvis.com ↗</a>
+          &nbsp;·&nbsp;
+          <a href="https://weiyan.designjarvis.com/" target="_blank" rel="noopener noreferrer">WEIYAN ↗</a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

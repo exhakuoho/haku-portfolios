@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAKU FOUNDRY // 蒸氣龐克 3D WebGL 生態系</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DFFSc_3Z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index--raZ9DUA.css">
+  </head>
+  <body>
+    <!-- Steampunk Pressure Gauge Preloader -->
+    <div id="pressure-loader" class="pressure-loader">
+      <div class="loader-frame">
+        <div class="loader-tag mono">AETHER FOUNDRY // CALIBRATING CLOCKWORK</div>
+        <div id="loader-psi" class="loader-psi">000 PSI</div>
+        <div class="loader-track"><div id="loader-fill" class="loader-fill"></div></div>
+        <div class="loader-sub mono">HAKU · 曾唯誠 · 蒸氣機械生態系</div>
+      </div>
+    </div>
+
+    <!-- Full-Screen Pure WebGL Steampunk Canvas -->
+    <canvas id="foundry-canvas"></canvas>
+
+    <!-- Corner Brass Hairline Frame (Signature Igloo Restraint) -->
+    <div class="corner-brackets" aria-hidden="true">
+      <i class="cb tl"></i><i class="cb tr"></i><i class="cb bl"></i><i class="cb br"></i>
+    </div>
+
+    <!-- Top Minimalist Steampunk HUD -->
+    <header class="hud-top">
+      <button id="brand-citadel" class="brand-plate">
+        <span class="gear-mark">⚙</span>
+        <span class="brand-serif">HAKU FOUNDRY</span>
+        <span id="stratum-badge" class="stratum-badge mono">00 // CITADEL</span>
+      </button>
+
+      <div class="hud-controls">
+        <button id="btn-steam" class="brass-btn" title="釋放高壓蒸氣加速齒輪 (Space)">
+          <span class="valve-dot"></span>
+          <span>VENT STEAM</span>
+        </button>
+        <button id="btn-sound" class="brass-btn">
+          <span id="sound-text">SOUND: OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating 3D Cube Hover Tooltip (Stratum 02) -->
+    <div id="cube-tooltip" class="cube-tooltip hidden">
+      <span id="ct-num" class="mono">CUBE 01</span>
+      <strong id="ct-title">白空科研 R&D Lab</strong>
+      <small id="ct-sub">CLICK TO INSPECT BLUEPRINT ↗</small>
+    </div>
+
+    <!-- Spatial Strata Overlay Layer -->
+    <main class="strata-layer">
+      <!-- STRATUM 00: CITADEL (Pure WebGL Hero + GLSL Shader Title takes center stage!) -->
+      <section class="stratum active" data-stratum="0">
+        <div class="citadel-footer-cta">
+          <p class="citadel-caption mono">
+            移動滑鼠擾動熔銅字體熱浪 · 按 <kbd>SPACE</kbd> 或右上 <kbd>VENT STEAM</kbd> 洩壓加速齒輪
+          </p>
+          <div class="citadel-btns">
+            <button id="btn-descend-chrono" class="brass-cta primary">DESCEND INTO FOUNDRY ↓</button>
+            <button id="btn-jump-vault" class="brass-cta">INSPECT 5 VAULT CUBES (02)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRATUM 01: FIVE-STAGE MECHANICAL CHRONOGRAPH -->
+      <section class="stratum" data-stratum="1">
+        <div class="panel-shell">
+          <div class="section-head">
+            <span class="mono brass-kicker">STRATUM 01 // DEPTH -018.0M · 人物誌與五階齒輪演進</span>
+            <h2 class="serif-title">從精密加工起點，鑄造自主運轉的事業引擎</h2>
+            <p class="lead-copy">
+              曾唯誠（白空 HAKU）— 跨足機械 CNC、工業產品設計、電子電控、AIoT 與科技教育。正以「AI 與企業營運管理中樞」咬合知識、財務、專案與自動化，實踐「從做得出來，到讓別人接得住」。
+            </p>
+          </div>
+          <div id="chrono-grid" class="chrono-grid"></div>
+        </div>
+      </section>
+
+      <!-- STRATUM 02: THE BRASS VAULT (Open Center for 5 Interactive 3D Glass Cubes!) -->
+      <section class="stratum vault-stratum" data-stratum="2">
+        <div class="vault-top-bar">
+          <span class="mono brass-kicker">STRATUM 02 // DEPTH -036.0M · THE BRASS VAULT</span>
+          <h2 class="serif-title small">五大事業玻璃展示艙 — 直接點擊 3D 展示艙檢視藍圖</h2>
+        </div>
+
+        <!-- Center intentionally open & pointer-events: none so user clicks WebGL 3D glass cubes directly! -->
+
+        <div id="vault-dock" class="vault-dock"></div>
+      </section>
+
+      <!-- STRATUM 03: FOUNDRY WORKS & AETHER TELEGRAPH -->
+      <section class="stratum" data-stratum="3">
+        <div class="panel-shell wide">
+          <div class="section-head compact">
+            <span class="mono brass-kicker">STRATUM 03 // DEPTH -054.0M · 代表作品與電報傳輸站</span>
+            <h2 class="serif-title small">六大落地作品 × 七大社群與合作電報通道</h2>
+          </div>
+
+          <div class="telegraph-split">
+            <div class="works-col">
+              <div class="col-label mono">FOUNDRY ARCHIVE // 代表作品 (06)</div>
+              <div id="works-list" class="works-list"></div>
+            </div>
+            <div class="wires-col">
+              <div class="col-label mono">AETHER TELEGRAPH // 社群作品集與聯絡 (07)</div>
+              <div id="telegraph-list" class="telegraph-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Depth Telemetry & Stratum Navigator -->
+    <footer class="hud-bottom">
+      <div class="gauge-readout mono">
+        <span id="alt-readout">ALT: 000.0M</span>
+        <span class="sep">·</span>
+        <span id="psi-readout">BOILER: 142 PSI</span>
+      </div>
+
+      <nav id="stratum-nav" class="stratum-nav" aria-label="垂直層級導覽"></nav>
+
+      <div class="step-controls">
+        <button id="btn-up" class="step-btn" title="上一層 (↑)">▲</button>
+        <button id="btn-down" class="step-btn" title="下一層 (↓)">▼</button>
+      </div>
+    </footer>
+
+    <!-- Steampunk Blueprint Dossier Modal (Opened when clicking any 3D Vault Cube or Work) -->
+    <div id="blueprint-modal" class="modal-backdrop" aria-hidden="true">
+      <article class="blueprint-box" role="dialog" aria-modal="true" aria-labelledby="bp-title">
+        <div class="bp-top">
+          <span id="bp-code" class="mono brass-kicker">BLUEPRINT // CUBE 01</span>
+          <button id="bp-close" class="brass-btn">CLOSE [ESC]</button>
+        </div>
+        <h2 id="bp-title" class="bp-title">Title</h2>
+        <p id="bp-sub" class="bp-sub">Subtitle</p>
+        <p id="bp-summary" class="bp-summary"></p>
+
+        <div id="bp-specs" class="bp-specs"></div>
+        <div id="bp-tags" class="bp-tags"></div>
+        <div id="bp-links" class="bp-links"></div>
+      </article>
+    </div>
+
+  </body>
+</html>
